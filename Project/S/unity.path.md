@@ -35,7 +35,7 @@ cmd /c rmdir "<HUB>\Project\S\unity"
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "<HUB>\machine\doctor.ps1" -OnlyGame S
-powershell -ExecutionPolicy Bypass -File "<HUB>\Project\S\unity\scripts\check.ps1" -Task all
+powershell -ExecutionPolicy Bypass -File "<GAME:S>\workspace\tools\test.ps1" -Suite EnemyHealth
 ```
 
-**换机前置**：tests 需要 .NET SDK。tools/loadout-tests/loadout-tests.csproj 已纳入工程 Git，克隆后无需重建；完整验证以 memory/CURRENT.md 的实际结果为准。
+**换机前置**：战斗规则测试需要 .NET 8 SDK。workspace/tools/loadout-tests/loadout-tests.csproj 已纳入工程 Git，克隆后无需重建；完整验证以 memory/CURRENT.md 的实际结果为准。

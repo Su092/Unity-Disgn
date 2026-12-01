@@ -1,5 +1,25 @@
 # 控制：工程流程与实现路径
 
+## 当前主线 · Map01
+
+以下命令均在 `<GAME:S>` 工程根目录运行。使用 Unity 6000.6.4f1。代码与正式资源分别放在 `Assets/_Game/Scripts/` 和 `Assets/_Game/Res/`。目录归属见[项目入口](../PROJECT.md)。
+
+```powershell
+dotnet run --project workspace/tools/loadout-tests -c Release
+powershell -ExecutionPolicy Bypass -File workspace/tools/test.ps1 -Suite EnemyHealth
+```
+
+需要验收场景或 HUD 时，先按枢纽的工程锁约定释放编辑器占用，再用 `workspace/tools/test.ps1 -Suite All`。验证范围及单项入口见[工程 README](../unity/README.md)。
+
+素材清单在 `<GAME:S>/workspace/tools/apimart-assets.json`，其中的工程相对路径从 `<GAME:S>` 解析。Blender 源场景按模型类型放到 `workspace/root/`，生成素材原图和预处理文件分别放到 `workspace/_Inbox/ui-ai-raw/` 和 `workspace/_Inbox/ui-ai-src/`。最终预览放到 `workspace/Shots/`。临时验证工程放到 `workspace/Temp/`，验收日志放到 `workspace/Logs/`。
+
+## 历史流程 · GrandTheater
+
+以下为 2026-11-20 大剧院版本的开发记录，对应该版本的目录、工具和运行命令。
+
+<details>
+<summary>查看历史流程</summary>
+
 ## 路径
 
 | 类型 | 逻辑路径 |
@@ -132,3 +152,5 @@ $unity = "<UNITY:6000.6.4f1>"
 - 枢纽与工程是**两个独立仓库**：枢纽属工作区仓库（真实目录 `<HUB>`），`unity/` 指向的 `<GAME:S>` 属 `Project-S.git`
 - 工作区 `.gitignore` 已忽略 `Project/*/unity/`，联接不会把工程内容带进工作区仓库
 - 改代码要在 `<GAME:S>` 里单独提交推送；改文档在工作区仓库提交
+
+</details>
